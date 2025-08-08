@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار الباركود - Sardecoffeshop</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .test-container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .qr-test {
+            margin: 20px 0;
+            padding: 20px;
+            border: 2px dashed #ddd;
+            border-radius: 10px;
+        }
+        .qr-code {
+            margin: 20px 0;
+        }
+        .test-links {
+            margin-top: 20px;
+        }
+        .test-link {
+            display: block;
+            margin: 10px 0;
+            padding: 10px;
+            background: #f0f0f0;
+            border-radius: 5px;
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+        }
+        .test-link:hover {
+            background: #e0e0e0;
+        }
+        .instructions {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🧪 اختبار الباركود</h1>
+        <p>اختبار روابط الباركود للطاولات</p>
+        
+        <div class="instructions">
+            <h3>📋 تعليمات الاختبار:</h3>
+            <ol>
+                <li>اضغط على أي رابط أدناه لاختبار الباركود</li>
+                <li>يجب أن تفتح واجهة العميل تلقائياً</li>
+                <li>يجب أن تظهر الطاولة المحددة</li>
+                <li>يجب أن تظهر قائمة الطعام</li>
+            </ol>
+        </div>
+        
+        <div class="test-links">
+            <h3>🔗 روابط اختبار الباركود:</h3>
+            <a href="http://192.168.1.6:8000/app.html?table=1&mode=order" class="test-link" target="_blank">
+                🍽️ اختبار طاولة 1
+            </a>
+            <a href="http://192.168.1.6:8000/app.html?table=2&mode=order" class="test-link" target="_blank">
+                🍽️ اختبار طاولة 2
+            </a>
+            <a href="http://192.168.1.6:8000/app.html?table=3&mode=order" class="test-link" target="_blank">
+                🍽️ اختبار طاولة 3
+            </a>
+            <a href="http://192.168.1.6:8000/app.html?table=4&mode=order" class="test-link" target="_blank">
+                🍽️ اختبار طاولة 4
+            </a>
+            <a href="http://192.168.1.6:8000/app.html?table=5&mode=order" class="test-link" target="_blank">
+                🍽️ اختبار طاولة 5
+            </a>
+        </div>
+        
+        <div class="qr-test">
+            <h3>📱 اختبار على الهاتف:</h3>
+            <p>افتح هذا الرابط على هاتفك:</p>
+            <p><strong>http://192.168.1.6:8000/test_qr.html</strong></p>
+            <p>ثم اضغط على أي رابط لاختبار الباركود</p>
+        </div>
+        
+        <div style="margin-top: 30px; padding: 15px; background: #e8f5e8; border-radius: 8px;">
+            <h3>✅ النتيجة المتوقعة:</h3>
+            <p>عند الضغط على أي رابط، يجب أن:</p>
+            <ul style="text-align: right;">
+                <li>تفتح واجهة العميل مباشرة</li>
+                <li>تظهر الطاولة المحددة</li>
+                <li>تظهر قائمة الطعام</li>
+                <li>يمكن إضافة أصناف للطلب</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html> 

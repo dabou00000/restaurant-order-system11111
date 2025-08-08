@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام بيع Sardé - سردة</title>
+    <link rel="stylesheet" href="sales-system.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="sales-container">
+        <!-- Header -->
+        <header class="sales-header">
+            <div class="logo">
+                <h1>Sardé - سردة</h1>
+                <p>نظام إدارة المطاعم المتكامل</p>
+            </div>
+            <nav class="sales-nav">
+                <a href="#features">المميزات</a>
+                <a href="#pricing">الأسعار</a>
+                <a href="#demo">تجربة مجانية</a>
+                <a href="#contact">تواصل معنا</a>
+            </nav>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1>نظام إدارة المطاعم الأكثر تطوراً</h1>
+                <p>إدارة الطلبات، المخزون، التقارير، والزبائن بكل سهولة</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="startDemo()">جرب النظام مجاناً</button>
+                    <button class="btn-secondary" onclick="showPricing()">عرض الأسعار</button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="demo-screens">
+                    <div class="screen admin-screen">لوحة الإدارة</div>
+                    <div class="screen kitchen-screen">المطبخ</div>
+                    <div class="screen customer-screen">الزبائن</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="features-section">
+            <h2>مميزات النظام</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>طلبات QR</h3>
+                    <p>باركود فريد لكل طاولة للطلب المباشر</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>تقارير شاملة</h3>
+                    <p>إحصائيات مفصلة للمبيعات والأرباح</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📦</div>
+                    <h3>إدارة المخزون</h3>
+                    <p>تتبع المخزون والتنبيهات التلقائية</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔔</div>
+                    <h3>نظام إشعارات</h3>
+                    <p>إشعارات فورية للطلبات الجديدة</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h3>إدارة المستخدمين</h3>
+                    <p>صلاحيات مختلفة للإدارة والمطبخ</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>واجهة متجاوبة</h3>
+                    <p>يعمل على جميع الأجهزة بسهولة</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="pricing" class="pricing-section">
+            <h2>خطط الأسعار</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card basic">
+                    <div class="plan-header">
+                        <h3>الخطة الأساسية</h3>
+                        <div class="price">
+                            <span class="amount">$99</span>
+                            <span class="period">/شهرياً</span>
+                        </div>
+                    </div>
+                    <ul class="plan-features">
+                        <li>✅ حتى 5 طاولات</li>
+                        <li>✅ قائمة طعام أساسية</li>
+                        <li>✅ تقارير يومية</li>
+                        <li>✅ دعم فني أساسي</li>
+                        <li>❌ إدارة مخزون متقدمة</li>
+                        <li>❌ تقارير مفصلة</li>
+                    </ul>
+                    <button class="btn-plan" onclick="selectPlan('basic')">اختيار الخطة</button>
+                </div>
+
+                <div class="pricing-card professional">
+                    <div class="popular-badge">الأكثر طلباً</div>
+                    <div class="plan-header">
+                        <h3>الخطة الاحترافية</h3>
+                        <div class="price">
+                            <span class="amount">$199</span>
+                            <span class="period">/شهرياً</span>
+                        </div>
+                    </div>
+                    <ul class="plan-features">
+                        <li>✅ حتى 20 طاولة</li>
+                        <li>✅ قائمة طعام متقدمة</li>
+                        <li>✅ تقارير مفصلة</li>
+                        <li>✅ إدارة مخزون كاملة</li>
+                        <li>✅ نظام إشعارات</li>
+                        <li>✅ دعم فني متقدم</li>
+                    </ul>
+                    <button class="btn-plan" onclick="selectPlan('professional')">اختيار الخطة</button>
+                </div>
+
+                <div class="pricing-card enterprise">
+                    <div class="plan-header">
+                        <h3>خطة المؤسسات</h3>
+                        <div class="price">
+                            <span class="amount">$399</span>
+                            <span class="period">/شهرياً</span>
+                        </div>
+                    </div>
+                    <ul class="plan-features">
+                        <li>✅ طاولات غير محدودة</li>
+                        <li>✅ جميع المميزات</li>
+                        <li>✅ تخصيص كامل</li>
+                        <li>✅ دعم فني 24/7</li>
+                        <li>✅ تدريب الموظفين</li>
+                        <li>✅ تثبيت مجاني</li>
+                    </ul>
+                    <button class="btn-plan" onclick="selectPlan('enterprise')">اختيار الخطة</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Demo Section -->
+        <section id="demo" class="demo-section">
+            <h2>جرب النظام مجاناً</h2>
+            <div class="demo-content">
+                <div class="demo-info">
+                    <h3>تجربة مجانية لمدة 14 يوم</h3>
+                    <p>جرب جميع المميزات بدون أي التزام</p>
+                    <ul class="demo-features">
+                        <li>✅ وصول كامل لجميع المميزات</li>
+                        <li>✅ بيانات تجريبية جاهزة</li>
+                        <li>✅ دعم فني خلال التجربة</li>
+                        <li>✅ إمكانية الترقية في أي وقت</li>
+                    </ul>
+                    <button class="btn-demo" onclick="startFreeTrial()">ابدأ التجربة المجانية</button>
+                </div>
+                <div class="demo-preview">
+                    <div class="demo-frame">
+                        <iframe src="app.html" frameborder="0"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section">
+            <h2>تواصل معنا</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>معلومات التواصل</h3>
+                    <div class="contact-item">
+                        <span class="icon">📧</span>
+                        <span>info@sardecoffeshop.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="icon">📱</span>
+                        <span>+966 50 123 4567</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="icon">📍</span>
+                        <span>الرياض، المملكة العربية السعودية</span>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>أرسل لنا رسالة</h3>
+                    <form id="contactForm">
+                        <input type="text" placeholder="الاسم الكامل" required>
+                        <input type="email" placeholder="البريد الإلكتروني" required>
+                        <input type="tel" placeholder="رقم الهاتف">
+                        <select required>
+                            <option value="">اختر نوع الاستفسار</option>
+                            <option value="demo">طلب تجربة مجانية</option>
+                            <option value="pricing">استفسار عن الأسعار</option>
+                            <option value="support">دعم فني</option>
+                            <option value="other">أخرى</option>
+                        </select>
+                        <textarea placeholder="رسالتك" rows="4" required></textarea>
+                        <button type="submit" class="btn-submit">إرسال الرسالة</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="sales-footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Sardé - سردة</h4>
+                    <p>نظام إدارة المطاعم المتكامل</p>
+                </div>
+                <div class="footer-section">
+                    <h4>روابط سريعة</h4>
+                    <a href="#features">المميزات</a>
+                    <a href="#pricing">الأسعار</a>
+                    <a href="#demo">التجربة المجانية</a>
+                </div>
+                <div class="footer-section">
+                    <h4>الدعم</h4>
+                    <a href="#contact">تواصل معنا</a>
+                    <a href="#">الدليل الإرشادي</a>
+                    <a href="#">الأسئلة الشائعة</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Sardé - سردة. جميع الحقوق محفوظة.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modal for Plan Selection -->
+    <div id="planModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>اختيار الخطة</h2>
+            <div id="planDetails"></div>
+            <div class="modal-actions">
+                <button class="btn-primary" onclick="proceedToPayment()">المتابعة للدفع</button>
+                <button class="btn-secondary" onclick="closeModal()">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="sales-system.js"></script>
+</body>
+</html> 

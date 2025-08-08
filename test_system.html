@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>اختبار النظام</title>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(135deg, #2c3e50 0%, #34495e 50%, #2c3e50 100%);
+      color: white;
+      text-align: center;
+      padding: 50px;
+      direction: rtl;
+    }
+    .test-container {
+      max-width: 600px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 30px;
+      border-radius: 15px;
+      backdrop-filter: blur(10px);
+    }
+    .test-btn {
+      background: linear-gradient(135deg, #3498db, #2980b9);
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 10px;
+      margin: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+    .test-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+    }
+  </style>
+</head>
+<body>
+  <div class="test-container">
+    <h1>🧪 اختبار نظام Sardecoffeshop</h1>
+    <p>اختر الطريقة التي تريد اختبار النظام بها:</p>
+    
+    <div>
+      <button class="test-btn" onclick="testMainSystem()">🏠 النظام الرئيسي</button>
+      <button class="test-btn" onclick="testCustomerInterface()">🍽️ واجهة العميل</button>
+      <button class="test-btn" onclick="testKitchenInterface()">👨‍🍳 واجهة المطبخ</button>
+    </div>
+    
+    <div style="margin-top: 30px;">
+      <h3>بيانات الدخول للاختبار:</h3>
+      <p><strong>المدير:</strong> admin / admin123</p>
+      <p><strong>المطبخ:</strong> kitchen / kitchen123</p>
+      <p><strong>الموظف:</strong> staff / staff123</p>
+    </div>
+  </div>
+
+  <script>
+    function testMainSystem() {
+      window.open('app.html', '_blank');
+    }
+    
+    function testCustomerInterface() {
+      window.open('app.html?mode=order&table=1', '_blank');
+    }
+    
+    function testKitchenInterface() {
+      window.open('app.html', '_blank');
+    }
+  </script>
+</body>
+</html> 

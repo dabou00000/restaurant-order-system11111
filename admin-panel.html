@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة إدارة المستخدمين - Sardé</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            direction: rtl;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 2rem;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header h1 {
+            color: #2c3e50;
+            text-align: center;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .main-content {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .users-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        
+        .users-table th,
+        .users-table td {
+            padding: 1rem;
+            text-align: right;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        
+        .users-table th {
+            background: #f8f9fa;
+            font-weight: bold;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+        }
+        
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 500px;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #ecf0f1;
+            border-radius: 8px;
+        }
+        
+        .status-active {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        
+        .status-expired {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>لوحة إدارة المستخدمين - Sardé</h1>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number" id="totalUsers">0</div>
+                <div>إجمالي المستخدمين</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="activeUsers">0</div>
+                <div>المستخدمين النشطين</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="expiringSoon">0</div>
+                <div>تنتهي قريباً</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalRevenue">$0</div>
+                <div>إجمالي الإيرادات</div>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="section-header">
+                <h2>إدارة المستخدمين</h2>
+                <button class="btn" onclick="showAddUserModal()">إضافة مستخدم جديد</button>
+            </div>
+            
+            <table class="users-table">
+                <thead>
+                    <tr>
+                        <th>اسم المطعم</th>
+                        <th>البريد الإلكتروني</th>
+                        <th>رقم الهاتف</th>
+                        <th>الخطة</th>
+                        <th>حالة الاشتراك</th>
+                        <th>تاريخ الانتهاء</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody id="usersTableBody">
+                    <!-- Users will be loaded here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <!-- Add User Modal -->
+    <div id="addUserModal" class="modal">
+        <div class="modal-content">
+            <h3>إضافة مستخدم جديد</h3>
+            <form id="addUserForm">
+                <div class="form-group">
+                    <label>اسم المطعم *</label>
+                    <input type="text" name="restaurantName" required>
+                </div>
+                <div class="form-group">
+                    <label>البريد الإلكتروني *</label>
+                    <input type="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label>رقم الهاتف</label>
+                    <input type="tel" name="phone">
+                </div>
+                <div class="form-group">
+                    <label>كلمة المرور *</label>
+                    <input type="password" name="password" required>
+                </div>
+                <div class="form-group">
+                    <label>خطة الاشتراك *</label>
+                    <select name="plan" required>
+                        <option value="">اختر الخطة</option>
+                        <option value="basic">الخطة الأساسية - $99/شهر</option>
+                        <option value="professional">الخطة الاحترافية - $199/شهر</option>
+                        <option value="enterprise">خطة المؤسسات - $399/شهر</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>مدة الاشتراك (بالأيام) *</label>
+                    <input type="number" name="subscriptionDays" min="1" max="365" value="30" required>
+                </div>
+                <div class="form-group">
+                    <label>ملاحظات</label>
+                    <textarea name="notes" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn">إضافة المستخدم</button>
+                <button type="button" class="btn" onclick="closeModal()">إلغاء</button>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        let users = [];
+        
+        // Load data on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadData();
+            updateStats();
+            loadUsers();
+        });
+        
+        // Load data from localStorage
+        function loadData() {
+            const savedUsers = localStorage.getItem('adminUsers');
+            if (savedUsers) {
+                users = JSON.parse(savedUsers);
+            }
+            
+            // Add sample data if empty
+            if (users.length === 0) {
+                users = [
+                    {
+                        id: 1,
+                        restaurantName: "مطعم السعادة",
+                        email: "info@alsada.com",
+                        phone: "+966 50 123 4567",
+                        password: "password123",
+                        plan: "professional",
+                        status: "active",
+                        subscriptionEnd: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(),
+                        createdAt: new Date().toISOString()
+                    },
+                    {
+                        id: 2,
+                        restaurantName: "كافيه النور",
+                        email: "info@alnoor.com",
+                        phone: "+966 50 987 6543",
+                        password: "password456",
+                        plan: "basic",
+                        status: "active",
+                        subscriptionEnd: new Date(Date.now() + 15 * 24 * 60 * 60 * 1000).toISOString(),
+                        createdAt: new Date().toISOString()
+                    }
+                ];
+                saveData();
+            }
+        }
+        
+        // Save data to localStorage
+        function saveData() {
+            localStorage.setItem('adminUsers', JSON.stringify(users));
+        }
+        
+        // Update statistics
+        function updateStats() {
+            const totalUsers = users.length;
+            const activeUsers = users.filter(user => user.status === 'active').length;
+            const expiringSoon = users.filter(user => {
+                const endDate = new Date(user.subscriptionEnd);
+                const now = new Date();
+                const daysUntilExpiry = (endDate - now) / (1000 * 60 * 60 * 24);
+                return daysUntilExpiry <= 7 && user.status === 'active';
+            }).length;
+            
+            const totalRevenue = users.reduce((total, user) => {
+                const planPrices = { basic: 99, professional: 199, enterprise: 399 };
+                return total + planPrices[user.plan];
+            }, 0);
+            
+            document.getElementById('totalUsers').textContent = totalUsers;
+            document.getElementById('activeUsers').textContent = activeUsers;
+            document.getElementById('expiringSoon').textContent = expiringSoon;
+            document.getElementById('totalRevenue').textContent = `$${totalRevenue}`;
+        }
+        
+        // Load users table
+        function loadUsers() {
+            const tableBody = document.getElementById('usersTableBody');
+            
+            tableBody.innerHTML = users.map(user => `
+                <tr>
+                    <td>${user.restaurantName}</td>
+                    <td>${user.email}</td>
+                    <td>${user.phone}</td>
+                    <td>${getPlanText(user.plan)}</td>
+                    <td class="status-${user.status}">${getStatusText(user.status)}</td>
+                    <td>${formatDate(user.subscriptionEnd)}</td>
+                    <td>
+                        <button class="btn" onclick="editUser(${user.id})">تعديل</button>
+                        <button class="btn" onclick="deleteUser(${user.id})">حذف</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+        
+        // Show add user modal
+        function showAddUserModal() {
+            document.getElementById('addUserModal').style.display = 'block';
+        }
+        
+        // Close modal
+        function closeModal() {
+            document.getElementById('addUserModal').style.display = 'none';
+        }
+        
+        // Add new user
+        document.getElementById('addUserForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const userData = {
+                id: Date.now(),
+                restaurantName: formData.get('restaurantName'),
+                email: formData.get('email'),
+                phone: formData.get('phone'),
+                password: formData.get('password'),
+                plan: formData.get('plan'),
+                status: 'active',
+                subscriptionEnd: new Date(Date.now() + parseInt(formData.get('subscriptionDays')) * 24 * 60 * 60 * 1000).toISOString(),
+                createdAt: new Date().toISOString()
+            };
+            
+            users.push(userData);
+            saveData();
+            
+            closeModal();
+            e.target.reset();
+            loadUsers();
+            updateStats();
+            
+            alert('تم إضافة المستخدم بنجاح!');
+        });
+        
+        // Edit user
+        function editUser(userId) {
+            const user = users.find(u => u.id === userId);
+            if (!user) return;
+            
+            const days = prompt(`تمديد اشتراك ${user.restaurantName} (عدد الأيام):`, '30');
+            if (!days || isNaN(days)) return;
+            
+            const userIndex = users.findIndex(u => u.id === userId);
+            const currentEnd = new Date(users[userIndex].subscriptionEnd);
+            const newEnd = new Date(currentEnd.getTime() + parseInt(days) * 24 * 60 * 60 * 1000);
+            users[userIndex].subscriptionEnd = newEnd.toISOString();
+            
+            saveData();
+            loadUsers();
+            updateStats();
+            
+            alert('تم تمديد الاشتراك بنجاح!');
+        }
+        
+        // Delete user
+        function deleteUser(userId) {
+            if (!confirm('هل أنت متأكد من حذف هذا المستخدم؟')) return;
+            
+            const userIndex = users.findIndex(u => u.id === userId);
+            if (userIndex === -1) return;
+            
+            users.splice(userIndex, 1);
+            saveData();
+            
+            loadUsers();
+            updateStats();
+            
+            alert('تم حذف المستخدم بنجاح!');
+        }
+        
+        // Helper functions
+        function formatDate(dateString) {
+            return new Date(dateString).toLocaleDateString('ar-SA');
+        }
+        
+        function getStatusText(status) {
+            const statusMap = {
+                'active': 'نشط',
+                'expired': 'منتهي الصلاحية',
+                'suspended': 'معلق'
+            };
+            return statusMap[status] || status;
+        }
+        
+        function getPlanText(plan) {
+            const planMap = {
+                'basic': 'الخطة الأساسية',
+                'professional': 'الخطة الاحترافية',
+                'enterprise': 'خطة المؤسسات'
+            };
+            return planMap[plan] || plan;
+        }
+    </script>
+</body>
+</html> 

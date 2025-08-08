@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة المستخدمين - Sardecoffeshop</title>
+    <link rel="stylesheet" href="user-management.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>نظام إدارة المستخدمين</h2>
+                <p>إدارة العملاء والمطاعم</p>
+            </div>
+            
+            <div class="sidebar-buttons">
+                <button class="sidebar-btn active" onclick="showTab('dashboard')">
+                    📊 لوحة التحكم
+                </button>
+                <button class="sidebar-btn" onclick="showTab('users')">
+                    👥 إدارة المستخدمين
+                </button>
+                <button class="sidebar-btn" onclick="showTab('analytics')">
+                    📈 التحليلات
+                </button>
+                <button class="sidebar-btn" onclick="showTab('settings')">
+                    ⚙️ الإعدادات
+                </button>
+                <button class="sidebar-btn" onclick="logout()">
+                    🚪 تسجيل الخروج
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Dashboard Tab -->
+            <div id="dashboard" class="tab-content active">
+                <div class="page-header">
+                    <h1>لوحة التحكم</h1>
+                    <p>نظرة عامة على النظام</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-info">
+                            <h3 id="totalUsers">0</h3>
+                            <p>إجمالي المستخدمين</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🏪</div>
+                        <div class="stat-info">
+                            <h3 id="activeUsers">0</h3>
+                            <p>المطاعم النشطة</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-info">
+                            <h3 id="totalOrders">0</h3>
+                            <p>إجمالي الطلبات</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-info">
+                            <h3 id="totalRevenue">0</h3>
+                            <p>إجمالي الإيرادات</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-activity">
+                    <h2>النشاطات الأخيرة</h2>
+                    <div id="activityList" class="activity-list">
+                        <!-- Activity items will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Users Management Tab -->
+            <div id="users" class="tab-content">
+                <div class="page-header">
+                    <h1>إدارة المستخدمين</h1>
+                    <button class="btn-primary" onclick="showAddUserModal()">
+                        ➕ إضافة مستخدم جديد
+                    </button>
+                </div>
+
+                <div class="search-bar">
+                    <input type="text" id="userSearch" placeholder="البحث في المستخدمين..." onkeyup="searchUsers()">
+                    <select id="userFilter" onchange="filterUsers()">
+                        <option value="all">جميع المستخدمين</option>
+                        <option value="active">نشط</option>
+                        <option value="inactive">غير نشط</option>
+                    </select>
+                </div>
+
+                <div class="users-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>اسم المطعم</th>
+                                <th>البريد الإلكتروني</th>
+                                <th>رقم الهاتف</th>
+                                <th>الحالة</th>
+                                <th>تاريخ التسجيل</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <!-- Users will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Analytics Tab -->
+            <div id="analytics" class="tab-content">
+                <div class="page-header">
+                    <h1>التحليلات والإحصائيات</h1>
+                </div>
+
+                <div class="analytics-grid">
+                    <div class="chart-container">
+                        <h3>نمو المستخدمين</h3>
+                        <canvas id="usersGrowthChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>إحصائيات الطلبات</h3>
+                        <canvas id="ordersChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>توزيع المطاعم</h3>
+                        <canvas id="restaurantsChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>معدل النشاط</h3>
+                        <canvas id="activityChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Tab -->
+            <div id="settings" class="tab-content">
+                <div class="page-header">
+                    <h1>إعدادات النظام</h1>
+                </div>
+
+                <div class="settings-grid">
+                    <div class="settings-card">
+                        <h3>إعدادات عامة</h3>
+                        <div class="setting-item">
+                            <label>اسم النظام</label>
+                            <input type="text" id="systemName" value="Sardecoffeshop">
+                        </div>
+                        <div class="setting-item">
+                            <label>البريد الإلكتروني للدعم</label>
+                            <input type="email" id="supportEmail" value="support@sardecoffeshop.com">
+                        </div>
+                        <div class="setting-item">
+                            <label>رقم الهاتف للدعم</label>
+                            <input type="tel" id="supportPhone" value="+1234567890">
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>إعدادات المستخدمين</h3>
+                        <div class="setting-item">
+                            <label>الحد الأقصى للمستخدمين</label>
+                            <input type="number" id="maxUsers" value="100">
+                        </div>
+                        <div class="setting-item">
+                            <label>تفعيل التسجيل الجديد</label>
+                            <input type="checkbox" id="allowNewRegistrations" checked>
+                        </div>
+                        <div class="setting-item">
+                            <label>تفعيل النسخ الاحتياطي التلقائي</label>
+                            <input type="checkbox" id="autoBackup" checked>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>إعدادات الأمان</h3>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="requireStrongPassword"> 
+                                كلمة مرور قوية مطلوبة
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="twoFactorAuth"> 
+                                تفعيل المصادقة الثنائية
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="sessionTimeout"> 
+                                انتهاء الجلسة تلقائياً
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-actions">
+                    <button class="btn-primary" onclick="saveSettings()">حفظ الإعدادات</button>
+                    <button class="btn-secondary" onclick="resetSettings()">إعادة تعيين</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add User Modal -->
+    <div id="addUserModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>إضافة مستخدم جديد</h2>
+                <span class="close" onclick="closeModal('addUserModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="addUserForm">
+                    <div class="form-group">
+                        <label>اسم المطعم</label>
+                        <input type="text" id="restaurantName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" id="userEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>رقم الهاتف</label>
+                        <input type="tel" id="userPhone">
+                    </div>
+                    <div class="form-group">
+                        <label>كلمة المرور</label>
+                        <input type="password" id="userPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label>الحالة</label>
+                        <select id="userStatus" required>
+                            <option value="active">نشط</option>
+                            <option value="inactive">غير نشط</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal('addUserModal')">إلغاء</button>
+                <button class="btn-primary" onclick="addUser()">إضافة المستخدم</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="user-management.js"></script>
+</body>
+</html> 
